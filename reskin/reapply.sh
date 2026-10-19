@@ -19,5 +19,7 @@ for p in com.amazon.device.software.ota com.amazon.device.software.ota.override;
   adb shell appops set "$p" RUN_ANY_IN_BACKGROUND ignore
   adb shell appops set "$p" RUN_IN_BACKGROUND ignore
 done
+# Amazon updates can quietly re-enable debloated packages; disable the September list again.
+while read -r p; do adb shell pm disable-user --user 0 "$p" </dev/null; done < "$DIR/../kapatilanlar.txt"
 adb shell input keyevent KEYCODE_HOME
 echo "Reskin re-applied."

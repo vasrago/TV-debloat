@@ -12,7 +12,7 @@ done over ADB with no root and nothing that signs streaming apps out.
   - `home.conf` — its settings (copy of the file on the TV).
   - `undo-launcher.sh` — gives the Home button back to Amazon's launcher.
   - `undo-update-block.sh` — lets Fire OS update itself automatically again.
-  - `reapply.sh` — puts the reskin back if an update switches it off.
+  - `reapply.sh` — puts the reskin and the debloat back if an update switches them off.
   - `SECURITY-AUDIT.md` — what was checked before anything was installed.
 
 Ground rules used throughout: never factory reset, reboot, force-stop or clear app data.
