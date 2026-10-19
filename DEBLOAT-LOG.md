@@ -159,3 +159,6 @@ Fire OS 7.7.1.7. Without root, the real updater can't be disabled (Amazon protec
   Settings → My Fire TV → About → Check for Updates still works by hand.
 Undo: reskin/undo-update-block.sh
 - Inputs pill now opens a dark rounded dropdown styled like the pills (was a stock Android dialog).
+- Found re-enabled on 2026-10-18 (not by us; likely an Appstore update): com.amazon.bueller.music,
+  com.amazon.hedwig, com.amazon.tahoe. Disabled again with the user's OK (same undo: pm enable).
+  If they keep coming back, run the September list again: `while read p; do adb shell pm disable-user --user 0 "$p"; done < kapatilanlar.txt`
