@@ -1,0 +1,4 @@
+# Private signing key for the launcher: back it up, never publish it.
+*.keystore
+reskin/launcher/build/
+.DS_Store
