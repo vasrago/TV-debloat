@@ -1,0 +1,34 @@
+# Amazon packages that scripts/debloat.sh turns off (pm disable-user; never uninstalled).
+# Tested on a Fire TV 55" 4-Series (AFTTI43), Fire OS 7.7. Packages a TV doesn't have are skipped.
+# Delete or comment out (#) any line to keep that package on.
+
+# Ads, recommendations, tracking, telemetry
+com.amazon.sneakpeek                 # autoplaying home-screen video previews/ads
+com.amazon.media.recommendations     # "recommended for you" engine
+com.amazon.tv.acr                    # automatic content recognition (viewing tracking)
+com.amazon.dp.logger                 # Amazon logging service
+com.amazon.wirelessmetrics.service   # Wi-Fi telemetry
+com.amazon.neo.minerva               # metrics uploader
+com.amazon.neo.minerva.logcat        # log collector
+com.amazon.tv.fw.metrics             # framework usage metrics
+
+# Shopping, sponsored content, demos, tutorials
+com.amazon.shoptv.client             # Amazon Shopping on TV
+com.amazon.shoptv.firetv.client      # shopping on the home screen
+com.amazon.kso.blackbird             # sponsored/shopping content
+com.amazon.minitv.android.app        # Amazon MiniTV (ad-supported)
+com.amazon.hedwig                    # help/support videos
+com.amazon.tmm.tutorial              # remote tutorial
+com.amazon.storm.lightning.tutorial  # Fire TV tutorial
+com.amazon.tv.democontent.provider   # store demo content
+com.amazon.tv.releasenotes           # "what's new" screens after updates
+
+# Optional: Amazon apps and smart-home helpers. Keep any you use.
+com.amazon.bueller.music             # Amazon Music
+com.amazon.bueller.photos            # Amazon Photos / photo screensaver
+com.amazon.tahoe                     # Amazon Kids profiles
+com.amazon.tv.matter                 # Matter smart-home hub
+com.amazon.tv.mattercohost           # Matter co-host
+com.amazon.whisperjoin.middleware.np # Echo easy-setup helper
+com.amazon.net.smartconnect          # Wi-Fi simple setup for Amazon devices
+com.amazon.wifilocker                # Wi-Fi password sharing with Amazon

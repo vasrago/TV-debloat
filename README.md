@@ -3,6 +3,8 @@
 Debloat and reskin notes for an Amazon Fire TV 55" 4-Series (AFTTI43, Fire OS 7.7.1.7),
 done over ADB with no root and nothing that signs streaming apps out.
 
+- `kit/` — shareable version for anyone's Fire TV (generic scripts + a `CLAUDE.md` playbook so
+  an AI assistant can run it safely). Zipped as a GitHub release.
 - `DEBLOAT-LOG.md` — every change, with the command that undoes it.
 - `undo-everything.sh` — reverses everything: the debloat and the reskin.
 - `docs/Fire-TV-Unbloated.pdf` — one-page before/after summary (regenerate with `docs/make-onepager.py docs/screenshots out.pdf`).
