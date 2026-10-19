@@ -162,3 +162,9 @@ Undo: reskin/undo-update-block.sh
 - Found re-enabled on 2026-10-18 (not by us; likely an Appstore update): com.amazon.bueller.music,
   com.amazon.hedwig, com.amazon.tahoe. Disabled again with the user's OK (same undo: pm enable).
   If they keep coming back, run the September list again: `while read p; do adb shell pm disable-user --user 0 "$p"; done < kapatilanlar.txt`
+
+### Power-cut test (2026-10-18) — PASSED
+Mains unplugged ~60 s (uptime reset from 13.6 days to 66 s). After boot: dumbtv home in front,
+Home-button service bound, alarm constant kept, 28 packages disabled, OTA background block
+kept, AdGuard DNS kept, animations 0.5. Note: the remote's power button is only standby on
+this TV; it never reboots it.
