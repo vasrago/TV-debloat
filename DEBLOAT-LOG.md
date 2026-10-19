@@ -158,3 +158,4 @@ Fire OS 7.7.1.7. Without root, the real updater can't be disabled (Amazon protec
   (previous: allow). It can no longer run in the background to fetch/install updates;
   Settings → My Fire TV → About → Check for Updates still works by hand.
 Undo: reskin/undo-update-block.sh
+- Inputs pill now opens a dark rounded dropdown styled like the pills (was a stock Android dialog).

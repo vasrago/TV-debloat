@@ -12,6 +12,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.media.tv.TvInputManager;
 import android.graphics.Rect;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -32,6 +33,7 @@ import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.PopupWindow;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -359,7 +361,7 @@ public final class Home extends Activity {
         when.addView(clock);
         when.addView(date);
         head.addView(when, new LinearLayout.LayoutParams(0, WRAP, 1f));
-        head.addView(chip("Inputs", v -> pickInput()));
+        head.addView(chip("Inputs", this::pickInput));
         head.addView(chip("Options", v -> startActivity(new Intent(this, Options.class))));
         head.addView(chip("Settings", v -> openSettings()));
         column.addView(head, new LinearLayout.LayoutParams(MATCH, WRAP));
@@ -599,19 +601,36 @@ public final class Home extends Activity {
         return out;
     }
 
-    /** The inputs as a short list, for when the Inputs row is turned off. */
-    private void pickInput() {
+    /** The inputs as a small dropdown under the Inputs pill, styled like the pills. */
+    private void pickInput(View anchor) {
         List<Item> shown = Catalog.visible(cfg, Catalog.INPUTS, inputs.all);
         if (shown.isEmpty()) {
             Toast.makeText(this, "No inputs found", Toast.LENGTH_SHORT).show();
             return;
         }
-        CharSequence[] names = new CharSequence[shown.size()];
-        for (int i = 0; i < names.length; i++) names[i] = Catalog.label(cfg, shown.get(i));
-        new AlertDialog.Builder(this, Ui.DIALOG)
-                .setTitle("Inputs")
-                .setItems(names, (d, which) -> launch(new Intent(shown.get(which).intent), null))
-                .show();
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(8), dp(8), dp(8), dp(8));
+        panel.setBackground(Ui.round(0xF2232428, dp(20)));
+        PopupWindow popup = new PopupWindow(panel, dp(220), WRAP, true);
+        popup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        popup.setElevation(dp(12));
+        int accent = cfg.accent();
+        for (Item it : shown) {
+            TextView row = Ui.text(this, 16, Ui.TEXT, Ui.MEDIUM);
+            row.setText(Catalog.label(cfg, it));
+            row.setPadding(dp(18), dp(12), dp(18), dp(12));
+            row.setFocusable(true);
+            row.setClickable(true);
+            Ui.focusStyle(row, accent, Color.TRANSPARENT, dp(14));
+            row.setOnClickListener(v -> {
+                popup.dismiss();
+                launch(new Intent(it.intent), null);
+            });
+            panel.addView(row, new LinearLayout.LayoutParams(MATCH, WRAP));
+        }
+        popup.showAsDropDown(anchor, 0, dp(10));
+        panel.getChildAt(0).requestFocus();
     }
 
     private void open(Tile t) {
