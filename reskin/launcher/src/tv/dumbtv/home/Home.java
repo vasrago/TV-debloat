@@ -338,6 +338,12 @@ public final class Home extends Activity {
                     View below = nearest(apps.strip, focused);
                     if (below != null) return below;
                 }
+                // Sideways on the pills stays on the pills; past either end, stay put.
+                if ((direction == View.FOCUS_LEFT || direction == View.FOCUS_RIGHT)
+                        && chips.contains(focused)) {
+                    int i = chips.indexOf(focused) + (direction == View.FOCUS_LEFT ? -1 : 1);
+                    return i >= 0 && i < chips.size() ? chips.get(i) : focused;
+                }
                 return super.focusSearch(focused, direction);
             }
         };

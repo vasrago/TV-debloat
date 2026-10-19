@@ -168,3 +168,4 @@ Mains unplugged ~60 s (uptime reset from 13.6 days to 66 s). After boot: dumbtv 
 Home-button service bound, alarm constant kept, 28 packages disabled, OTA background block
 kept, AdGuard DNS kept, animations 0.5. Note: the remote's power button is only standby on
 this TV; it never reboots it.
+- Left/right on the pills now stays on the pills (Inputs used to jump down into the app row).
