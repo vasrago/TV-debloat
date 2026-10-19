@@ -5,6 +5,7 @@ done over ADB with no root and nothing that signs streaming apps out.
 
 - `DEBLOAT-LOG.md` — every change, with the command that undoes it.
 - `undo-everything.sh` — reverses everything: the debloat and the reskin.
+- `docs/Fire-TV-Unbloated.pdf` — one-page before/after summary (regenerate with `docs/make-onepager.py docs/screenshots out.pdf`).
 - `restore-dns.sh` — turns off the AdGuard private DNS if the TV loses internet.
 - `reskin/` — the Apple TV-style home screen (2026-10-18):
   - `launcher/` — dumbtv home, modified: dock at the bottom, 5 whole tiles that scroll a
