@@ -242,6 +242,7 @@ public final class Home extends Activity {
     protected void onPause() {
         super.onPause();
         resumed = false;
+        Guard.left();
         unregisterReceiver(time);
         if (moving != null) stopMoving();
     }
@@ -274,6 +275,7 @@ public final class Home extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        if (resumed) Guard.arrived(this);
         if (moving != null) stopMoving();
         if (resumed) focusFirst();
     }

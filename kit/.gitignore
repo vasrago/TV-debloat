@@ -2,3 +2,4 @@ state/
 launcher/build/
 *.keystore
 .DS_Store
+tools/

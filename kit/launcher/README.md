@@ -15,6 +15,13 @@ only listens for window changes (it can't read screen content: `canRetrieveWindo
 When Amazon's home screen appears, it covers it and opens this one, via an alarm that needs
 `alarm_manager_constants min_futurity=0`. `scripts/install-home.sh` sets that up.
 
+Since 1.1 the swap is checked, not assumed: it stays pending until this home screen has actually
+resumed and is retried up to three times (after 0.4, 1.2 and 2.8 s) while it has not. Only another
+app's activity coming to the front calls it off; a dialog, toast or screensaver window no longer
+does. After a power-on the helper also swaps once without waiting for an event, in case Amazon's
+home was already showing when the helper connected. `boot=leave` in `home.conf` turns that off
+(for a TV set that should power on to an HDMI input).
+
 ## Build
 `./build.sh` needs JDK 17 (`brew install openjdk@17`) and the Android SDK command-line tools with
 `platforms;android-28` and `build-tools;34.0.0` (set `ANDROID_HOME` if not in Homebrew's spot).
