@@ -1,7 +1,7 @@
 # The home screen
 
 A modified copy of **dumbtv home** ([humblemuzzu/dumbtv](https://github.com/humblemuzzu/dumbtv),
-MIT, see `LICENSE`, based on commit 38bc6d2). About 1,750 lines of plain Java and Android views.
+MIT, see `LICENSE`, based on commit 38bc6d2). About 1,900 lines of plain Java and Android views.
 No libraries, **no permissions, no internet access**.
 
 Changes from upstream: the dock sits at the bottom; tiles are sized so exactly 5 whole tiles fit

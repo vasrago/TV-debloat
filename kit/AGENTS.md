@@ -60,7 +60,11 @@ ADB on Wi-Fi from this computer. No root. Read `README.md` for what the kit does
 - The TV's IP can change (DHCP). If `adb connect` fails, re-check the IP on the TV.
 - Customizing the home screen on the TV: Options pill (top right). Long-press a tile to move
   or hide it. The Inputs pill switches HDMI inputs.
-- Only tested on a Fire TV 55" 4-Series (AFTTI43), Fire OS 7.7 / Android 9. Other Fire TV
-  models and Fire OS 8 should work but aren't tested: go one step at a time and check after each.
+- Only tested on a Fire TV 55" 4-Series (AFTTI43) and a Fire TV Stick 3rd gen (AFTSSS), both
+  Fire OS 7.7 / Android 9. Other Fire TV models and Fire OS 8 should work but aren't tested: go
+  one step at a time and check after each.
+- Launcher 1.1's prebuilt APK is signed with a different key than 1.0. If `install-home.sh`
+  fails with UPDATE_INCOMPATIBLE, ask first, then `adb uninstall tv.dumbtv.home` (rule 1 allows
+  this one app) and run it again; say that this resets the home screen's own settings.
 - If the Home button still shows Amazon's screen: run `scripts/install-home.sh <ip>` again
   (it re-registers the helper). The person can also check Settings → Accessibility.
